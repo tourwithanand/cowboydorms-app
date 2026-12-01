@@ -388,6 +388,26 @@ textarea.inp { height: auto; min-height: 70px; padding: 10px 12px; resize: verti
 /* one screen has no sidebar, so keep + Booking visible on wide screens too */
 @media (min-width: 900px) { .shell.one ~ .fab { display: flex; right: 24px; bottom: 24px; } }
 
+.inv.det thead th:nth-child(6) { width: 42px; }
+.billbtn { width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 8px; border: 1px solid var(--line); background: #fff; color: var(--red); cursor: pointer; padding: 0; }
+@media (max-width: 480px) {
+  .inv.det th, .inv.det td { padding-left: 2px; padding-right: 2px; }
+  .inv.det th:first-child, .inv.det td:first-child { padding-left: 8px; }
+  .inv.det th:last-child, .inv.det td:last-child { padding-right: 6px; }
+  .inv.det thead th { letter-spacing: 0; font-size: 9px; }
+  .inv.det thead th:nth-child(1) { width: 52px; }
+  .inv.det thead th:nth-child(3) { width: 30px; }
+  .inv.det thead th:nth-child(4) { width: 68px; }
+  .inv.det thead th:nth-child(5) { width: 78px; }
+  .inv.det thead th:nth-child(6) { width: 40px; }
+  .inv.det td.pf { font-size: 9.5px; overflow-wrap: anywhere; }
+  .inv.det td .nm { white-space: normal; overflow-wrap: anywhere; font-size: 12px; }
+  .inv.det .paychip { font-size: 9.5px; padding: 3px 4px; }
+}
+.docpage { max-width: 640px; margin: 0 auto; padding: 12px; text-align: center; }
+.docbar { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 8px 0; }
+.docimg { display: block; width: 100%; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+
 @media (max-width: 380px) {
   .inv th, .inv td { font-size: 12px; padding: 8px 4px; }
   .inv thead th { font-size: 9.5px; }

@@ -94,7 +94,7 @@ export default function App() {
   )
   if (!master) return <div className="empty" style={{ paddingTop: 80 }}>Loading…</div>
 
-  if (route.startsWith('bill/')) return <Ctx.Provider value={ctx}><DemoBanner /><Bill id={route.split('/')[1]} /></Ctx.Provider>
+  if (route.startsWith('bill/')) return <Ctx.Provider value={ctx}><DemoBanner /><Bill key={route} id={route.split('/')[1]} kind={route.split('/')[2] || 'receipt'} /></Ctx.Provider>
 
   let page = route.split('/')[0]
   if (!PAGES[page] || (OWNER_ONLY.includes(page) && !ctx.isOwner)) page = 'inventory'
