@@ -327,3 +327,62 @@ textarea.inp { height: auto; min-height: 70px; padding: 10px 12px; resize: verti
 
 .only-d { display: none; }
 @media (min-width: 900px) { .only-d { display: block; } .only-m { display: none; } }
+
+/* ---------- the one screen ---------- */
+.shell.one { display: block; }
+@media (min-width: 900px) { .shell.one .top { display: flex; } .shell.one .main { max-width: 760px; } }
+
+.card.tot { padding: 14px 16px; }
+.card.tot .lab { font-size: 11.5px; font-weight: 600; color: var(--mute); text-transform: uppercase; letter-spacing: .04em; }
+.card.tot .val { font-size: 34px; font-weight: 800; line-height: 1.1; margin-top: 2px; }
+.card.tot .sub { font-size: 12.5px; color: var(--soft); margin-top: 2px; }
+
+.sechead { font-size: 12px; font-weight: 700; color: var(--soft); text-transform: uppercase; letter-spacing: .05em; padding: 12px 12px 8px; }
+.sechead.row { display: flex; align-items: center; gap: 6px; padding: 8px; }
+.sechead.row .grow { font-size: 14px; color: var(--ink); text-transform: none; letter-spacing: 0; }
+
+.inv { padding: 0; overflow: hidden; }
+.inv table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.inv th, .inv td { text-align: right; font-size: 13px; padding: 9px 6px; }
+.inv th.l, .inv td.l { text-align: left; }
+.inv thead th { font-size: 10.5px; font-weight: 600; color: var(--mute); text-transform: uppercase; letter-spacing: .04em; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 8px 6px; background: #FCFAF6; }
+.inv th:first-child, .inv td:first-child { padding-left: 12px; }
+.inv th:last-child, .inv td:last-child { padding-right: 12px; }
+.inv tbody td { border-bottom: 1px solid var(--line2); }
+.inv tbody tr:last-child td { border-bottom: 0; }
+.inv .dow { color: var(--mute); font-size: 11.5px; margin-left: 3px; }
+.inv .beds { display: inline-block; min-width: 26px; padding: 2px 6px; border-radius: 7px; background: var(--red); color: #fff; font-weight: 700; font-size: 12.5px; }
+.inv tbody tr.click { cursor: pointer; }
+.inv tbody tr.click:active, .inv tbody tr.click:hover { background: #FFFDF8; }
+.inv td .nm { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.inv td .n { display: block; color: var(--mute); font-size: 10.5px; margin-top: 1px; }
+.inv.det thead th:nth-child(1) { width: 60px; }
+.inv.det thead th:nth-child(3) { width: 42px; }
+.inv.det thead th:nth-child(4) { width: 98px; }
+.inv.det td.dt { font-weight: 600; font-size: 12px; }
+.paychip { display: inline-block; padding: 3px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
+.paychip.p-paid { background: var(--green-t); color: var(--green); }
+.paychip.p-part { background: var(--amber-t); color: var(--amber); }
+.paychip.p-due { background: var(--red-t); color: var(--red); }
+.paychip.p-unknown { background: var(--line2); color: var(--soft); }
+
+.cal { padding-bottom: 0; }
+.cal .grid7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; padding: 0 8px 8px; }
+.cal .grid7.head { padding-bottom: 2px; }
+.cal .grid7.head div { text-align: center; font-size: 10px; font-weight: 700; color: var(--mute); text-transform: uppercase; }
+.cal .cell { aspect-ratio: 1 / 1; border-radius: 8px; background: #FCFAF6; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+.cal .cell.blank { background: none; }
+.cal .cell.past { opacity: .35; }
+.cal .cell.today { outline: 2px solid var(--red); }
+.cal .cell .dnum { font-size: 11px; color: var(--soft); line-height: 1; }
+.cal .cell .beds { font-size: 13px; font-weight: 800; color: #fff; background: var(--red); min-width: 20px; text-align: center; border-radius: 6px; padding: 1px 4px; line-height: 1.25; }
+
+.minifoot { display: flex; justify-content: center; gap: 14px; padding: 0 16px calc(28px + env(safe-area-inset-bottom)); }
+.minifoot button { border: 0; background: none; color: var(--soft); font-size: 12px; font-weight: 600; cursor: pointer; padding: 6px; }
+.minifoot button:hover { color: var(--red); }
+
+@media (max-width: 380px) {
+  .inv th, .inv td { font-size: 12px; padding: 8px 4px; }
+  .inv thead th { font-size: 9.5px; }
+  .paychip { font-size: 10px; padding: 3px 5px; }
+}
