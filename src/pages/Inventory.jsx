@@ -14,7 +14,7 @@ const PAY = {
 const shiftMonth = (m, n) => { const d = parse(m); d.setMonth(d.getMonth() + n, 1); return iso(d) }
 
 export default function Inventory() {
-  const { ver, say, openBooking } = useApp()
+  const { ver, say, openBooking, channel } = useApp()
   const T = todayIndia()                 // always the real date, in India time
   const [days, setDays] = useState(null)
   const [month, setMonth] = useState(monthStart(T))
@@ -79,7 +79,7 @@ export default function Inventory() {
       <div className="card inv det">
         <div className="sechead">Bookings date by date</div>
         <table>
-          <thead><tr><th className="l">Date</th><th className="l">Name</th><th>Beds</th><th>Payment</th></tr></thead>
+          <thead><tr><th className="l">Date</th><th className="l">Name</th><th>Beds</th><th className="l">Platform</th><th>Payment</th></tr></thead>
           <tbody>
             {days.map((d) => d.rows.map((r) => {
               const p = PAY[r.money.kind]
@@ -91,6 +91,7 @@ export default function Inventory() {
                     {r.nights > 1 && <span className="n">night {r.night_no}/{r.nights}</span>}
                   </td>
                   <td>{r.beds}</td>
+                  <td className="l pf">{channel(r.channel_id)?.name || '—'}</td>
                   <td>
                     <span className={'paychip ' + p.cls}>{p.label}</span>
                     {r.first && r.money.unpaid > 0 && <span className="n">{inr(r.money.unpaid)} left</span>}
@@ -98,7 +99,7 @@ export default function Inventory() {
                 </tr>
               )
             }))}
-            {!days.length && <tr><td className="empty" colSpan={4}>Nothing booked yet</td></tr>}
+            {!days.length && <tr><td className="empty" colSpan={5}>Nothing booked yet</td></tr>}
           </tbody>
         </table>
       </div>

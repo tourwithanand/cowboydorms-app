@@ -34,7 +34,7 @@ export function inventory(bookings, from) {
       const day = byDate.get(night)
       day.beds += beds
       day.rows.push({
-        id: b.id, name: b.guest_name, beds, money: m, status: b.status,
+        id: b.id, name: b.guest_name, channel_id: b.channel_id, beds, money: m, status: b.status,
         nights: nights.length, night_no: nights.indexOf(night) + 1,
         first: i === 0,          // money is printed on this row only
       })

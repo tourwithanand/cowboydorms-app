@@ -11,7 +11,7 @@ import Bookings from './pages/Bookings.jsx'
 import OtaUpdates from './pages/OtaUpdates.jsx'
 import Reports from './pages/Reports.jsx'
 import Settings from './pages/Settings.jsx'
-import BookingForm from './pages/BookingForm.jsx'
+import QuickForm from './pages/QuickForm.jsx'
 import BookingDetail from './pages/BookingDetail.jsx'
 import Bill from './pages/Bill.jsx'
 import Setup from './pages/Setup.jsx'
@@ -128,7 +128,7 @@ export default function App() {
           try { await api.changeMyPassword(v); say('Password changed'); setPw(false) } catch (e) { say(errMsg(e), true) }
         }} />}
 
-      {form && <BookingForm {...form} onClose={() => setForm(null)} onSaved={(b) => { setForm(null); refresh(); setDetail(b.id) }} />}
+      {form && <QuickForm {...form} onClose={() => setForm(null)} onSaved={(b) => { setForm(null); refresh(); setDetail(b.id) }} />}
       {detail && <BookingDetail id={detail} onClose={() => setDetail(null)} />}
       {toast && <div className={'toast' + (toast.err ? ' err' : '')}>{toast.msg}</div>}
     </Ctx.Provider>

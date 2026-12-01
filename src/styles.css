@@ -356,9 +356,12 @@ textarea.inp { height: auto; min-height: 70px; padding: 10px 12px; resize: verti
 .inv tbody tr.click:active, .inv tbody tr.click:hover { background: #FFFDF8; }
 .inv td .nm { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .inv td .n { display: block; color: var(--mute); font-size: 10.5px; margin-top: 1px; }
+.inv.det th, .inv.det td { padding-left: 4px; padding-right: 4px; }
 .inv.det thead th:nth-child(1) { width: 60px; }
-.inv.det thead th:nth-child(3) { width: 42px; }
-.inv.det thead th:nth-child(4) { width: 98px; }
+.inv.det thead th:nth-child(3) { width: 38px; }
+.inv.det thead th:nth-child(4) { width: 76px; }
+.inv.det thead th:nth-child(5) { width: 94px; }
+.inv.det td.pf { font-size: 11px; color: var(--soft); overflow-wrap: anywhere; }
 .inv.det td.dt { font-weight: 600; font-size: 12px; }
 .paychip { display: inline-block; padding: 3px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .paychip.p-paid { background: var(--green-t); color: var(--green); }
