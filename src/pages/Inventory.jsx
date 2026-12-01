@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { api } from '../api.js'
 import { useApp, Loading } from '../components/ui.jsx'
 import Icon from '../components/Icons.jsx'
-import { todayIndia, monthStart, parse, iso, fmtDate, fmtDow, fmtMonth, inr, errMsg } from '../util.js'
+import { todayIndia, monthStart, parse, iso, fmtDate, fmtMonth, inr, errMsg } from '../util.js'
 import { inventory, summary, LIVE_STATUS } from '../inventory.js'
 
 const PAY = {
@@ -42,34 +42,19 @@ export default function Inventory() {
 
   return (
     <div className="stack">
-      {/* 1 — total bookings */}
+      {/* 1 — beds and bookings from today */}
       <div className="card tot">
-        <div className="lab">Total bookings from today</div>
-        <div className="val">{sum.bookings}</div>
+        <div className="pair">
+          <div><div className="lab">Beds booked</div><div className="val">{totalBeds}</div></div>
+          <div><div className="lab">Bookings</div><div className="val">{sum.bookings}</div></div>
+        </div>
         <div className="sub">
-          {totalBeds} bed-night{totalBeds === 1 ? '' : 's'} over {days.length} date{days.length === 1 ? '' : 's'}
+          From today onwards
           {sum.unpaid > 0 && <> · <b style={{ color: 'var(--amber)' }}>{inr(sum.unpaid)} to collect</b></>}
         </div>
       </div>
 
-      {/* 2 — booked dates and beds */}
-      <div className="card inv">
-        <div className="sechead">Booked dates</div>
-        <table>
-          <thead><tr><th className="l">Date</th><th>Beds booked</th></tr></thead>
-          <tbody>
-            {days.map((d) => (
-              <tr key={d.date}>
-                <td className="l"><b>{fmtDate(d.date)}</b> <span className="dow">{fmtDow(d.date)}</span></td>
-                <td><span className="beds">{d.beds}</span></td>
-              </tr>
-            ))}
-            {!days.length && <tr><td className="empty" colSpan={2}>No beds booked from today onwards</td></tr>}
-          </tbody>
-        </table>
-      </div>
-
-      {/* 3 — calendar of beds booked */}
+      {/* 2 — calendar of beds booked */}
       <div className="card cal">
         <div className="sechead row">
           <button className="btn sm ghost icon-btn" onClick={() => setMonth(shiftMonth(month, -1))} aria-label="Previous month"><Icon name="left" /></button>
@@ -90,7 +75,7 @@ export default function Inventory() {
         <div className="muted tiny" style={{ padding: '2px 12px 12px', textAlign: 'center' }}>Number in a day = beds booked that night</div>
       </div>
 
-      {/* 4 — date-wise detail */}
+      {/* 3 — date-wise detail */}
       <div className="card inv det">
         <div className="sechead">Bookings date by date</div>
         <table>

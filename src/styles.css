@@ -381,6 +381,10 @@ textarea.inp { height: auto; min-height: 70px; padding: 10px 12px; resize: verti
 .minifoot button { border: 0; background: none; color: var(--soft); font-size: 12px; font-weight: 600; cursor: pointer; padding: 6px; }
 .minifoot button:hover { color: var(--red); }
 
+.card.tot .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* one screen has no sidebar, so keep + Booking visible on wide screens too */
+@media (min-width: 900px) { .shell.one ~ .fab { display: flex; right: 24px; bottom: 24px; } }
+
 @media (max-width: 380px) {
   .inv th, .inv td { font-size: 12px; padding: 8px 4px; }
   .inv thead th { font-size: 9.5px; }
