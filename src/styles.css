@@ -359,9 +359,9 @@ textarea.inp { height: auto; min-height: 70px; padding: 10px 12px; resize: verti
 .inv.det th, .inv.det td { padding-left: 4px; padding-right: 4px; }
 .inv.det thead th:nth-child(1) { width: 60px; }
 .inv.det thead th:nth-child(3) { width: 38px; }
-.inv.det thead th:nth-child(4) { width: 76px; }
+.inv.det thead th:nth-child(4) { width: 86px; }
 .inv.det thead th:nth-child(5) { width: 94px; }
-.inv.det td.pf { font-size: 11px; color: var(--soft); overflow-wrap: anywhere; }
+.inv.det td.pf { font-size: 10.5px; color: var(--soft); }
 .inv.det td.dt { font-weight: 600; font-size: 12px; }
 .paychip { display: inline-block; padding: 3px 7px; border-radius: 8px; font-size: 11px; font-weight: 700; white-space: nowrap; }
 .paychip.p-paid { background: var(--green-t); color: var(--green); }
